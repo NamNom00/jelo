@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cookie Heart</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#ffeaf2;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+}
+
+/* Cookie Popup */
+#popup{
+    position:fixed;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:rgba(0,0,0,.4);
+    z-index:10;
+}
+
+.box{
+    width:340px;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+
+.box h2{
+    margin:0;
+}
+
+.subtitle{
+    margin:15px 0 20px;
+    color:#666;
+    font-size:14px;
+    line-height:1.5;
+}
+
+button{
+    padding:10px 20px;
+    margin:0 8px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:15px;
+    transition:.2s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+button:first-of-type{
+    background:#ff5b81;
+    color:white;
+}
+
+button:last-of-type{
+    background:#ddd;
+}
+
+/* Heart */
+#heart{
+    position:relative;
+    width:180px;
+    height:180px;
+    background:#ff4d6d;
+    transform:rotate(-45deg) scale(0);
+}
+
+#heart::before,
+#heart::after{
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    background:#ff4d6d;
+    border-radius:50%;
+}
+
+#heart::before{
+    top:-90px;
+    left:0;
+}
+
+#heart::after{
+    top:0;
+    left:90px;
+}
+
+/* Text */
+#text{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) rotate(45deg);
+    color:white;
+    font-size:42px;
+    font-weight:bold;
+    opacity:0;
+    user-select:none;
+    z-index:2;
+}
+
+/* Animations */
+.showHeart{
+    animation:grow 1.2s ease-in forwards;
+}
+
+.showText{
+    animation:fade .8s forwards;
+    animation-delay:.9s;
+}
+
+@keyframes grow{
+    to{
+        transform:rotate(-45deg) scale(2.2);
+    }
+}
+
+@keyframes fade{
+    to{
+        opacity:1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="popup">
+    <div class="box">
+        <h2>Accept Cookies?</h2>
+
+        <p class="subtitle">
+            This website uses cookies to offer you the most relevant
+            information and better understand how you use this website.
+            Please accept cookies for optimal performance.
+        </p>
+
+        <button onclick="showHeart()">Yes</button>
+        <button onclick="showHeart()">No</button>
+    </div>
+</div>
+
+<div id="heart">
+    <div id="text">Jelo</div>
+</div>
+
+<script>
+function showHeart(){
+    document.getElementById("popup").style.display = "none";
+    document.getElementById("heart").classList.add("showHeart");
+    document.getElementById("text").classList.add("showText");
+}
+</script>
+
+</body>
+</html>
